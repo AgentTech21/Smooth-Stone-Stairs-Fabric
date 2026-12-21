@@ -1,0 +1,42 @@
+name: release
+
+# Push a tag such as v1.0.0+26.3 to build the mod and publish it on the Releases page.
+# The tag must match "version" in gradle.properties, and CHANGELOG.md needs a section for it.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check version and get release notes
+        run: |
+          version=$(sed -n 's/^version=//p' gradle.properties)
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match version $version in gradle.properties" >&2
+            exit 1
+          fi
+          awk -v heading="## $version" '$0 == heading {on=1; next} /^## / {on=0} on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "CHANGELOG.md has no section for $version" >&2
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v6
+      # Also runs the game tests, so a broken build is never released
+      - run: ./gradlew build
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "build/libs/smooth-stone-stairs-$VERSION.jar" \
+            --verify-tag --title "Smooth Stone Stairs $VERSION" --notes-file "$RUNNER_TEMP/notes.md"

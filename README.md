@@ -8,7 +8,7 @@ Adds **Smooth Stone Stairs** (`smooth_stone_stairs:smooth_stone_stairs`), which 
 ## Install
 
 **Server:** put these in `mods/`:
-- `smooth-stone-stairs-1.0.0+26.3.jar` (bundles Polymer 0.18.8)
+- `smooth-stone-stairs-1.0.0+26.3.jar` from [Releases](https://github.com/AgentTech21/Smooth-Stone-Stairs-Fabric/releases) (bundles Polymer 0.18.8)
 - [Fabric API](https://modrinth.com/mod/fabric-api) for 26.3
 
 Requires Fabric Loader 0.20.1 or newer and Java 25.
