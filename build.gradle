@@ -1,0 +1,67 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+base {
+	archivesName = project.name
+}
+
+repositories {
+	maven {
+		name = 'Nucleoid (Polymer)'
+		url = 'https://maven.nucleoid.xyz/'
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// Polymer core (server-side blocks/items) and the modules it depends on,
+	// bundled into our jar so server owners only need this mod + Fabric API.
+	implementation "eu.pb4:polymer-core:${project.polymer_version}"
+	include "eu.pb4:polymer-core:${project.polymer_version}"
+	include "eu.pb4:polymer-common:${project.polymer_version}"
+	include "eu.pb4:polymer-networking:${project.polymer_version}"
+	include "eu.pb4:polymer-reg-sync-manipulator:${project.polymer_version}"
+}
+
+fabricApi {
+	// Server game tests (src/gametest): run with ./gradlew runGameTest
+	configureTests {
+		createSourceSet = true
+		modId = "smooth_stone_stairs_gametest"
+		enableGameTests = true
+		enableClientGameTests = false
+		eula = true
+	}
+}
+
+processResources {
+	def props = [version: project.version, minecraft_version: project.minecraft_version,
+				 loader_version: project.loader_version, polymer_version: project.polymer_version]
+	inputs.properties props
+
+	filesMatching("fabric.mod.json") {
+		expand props
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+	from("LICENSE") {
+		rename { "${it}_$projectName" }
+	}
+}

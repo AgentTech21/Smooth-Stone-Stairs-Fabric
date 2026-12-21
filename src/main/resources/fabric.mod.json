@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "smooth_stone_stairs",
+  "version": "${version}",
+  "name": "Smooth Stone Stairs",
+  "description": "Adds smooth stone stairs. Server-side: vanilla clients can join and see them as stone stairs; clients with this mod see real smooth stone stairs.",
+  "authors": [
+    "Agent_Tech"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.smoothstonestairs.SmoothStoneStairs"
+    ],
+    "client": [
+      "com.smoothstonestairs.SmoothStoneStairsClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=25",
+    "fabric-api": "*",
+    "polymer-core": ">=${polymer_version}"
+  }
+}

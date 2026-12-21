@@ -1,0 +1,39 @@
+name: Bug report
+description: Something isn't working
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include what you expected and how to reproduce it. Screenshots help.
+    validations:
+      required: true
+  - type: dropdown
+    id: client
+    attributes:
+      label: Who sees the problem?
+      options:
+        - Players without the mod
+        - Players with the mod installed
+        - Both
+        - Server only
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      value: |
+        Minecraft:
+        Smooth Stone Stairs:
+        Fabric Loader:
+        Fabric API:
+        Other mods:
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log or crash report
+      render: text

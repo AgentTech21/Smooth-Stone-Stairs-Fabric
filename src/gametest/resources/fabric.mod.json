@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "smooth_stone_stairs_gametest",
+  "version": "1.0.0",
+  "name": "Smooth Stone Stairs game tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "com.smoothstonestairs.gametest.SmoothStoneStairsGameTests"
+    ]
+  },
+  "depends": {
+    "smooth_stone_stairs": "*"
+  }
+}
