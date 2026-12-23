@@ -6,9 +6,16 @@
   "environment": "*",
   "entrypoints": {
     "fabric-gametest": [
-      "com.smoothstonestairs.gametest.SmoothStoneStairsGameTests"
+      "com.smoothstonestairs.gametest.SmoothStoneStairsGameTests",
+      "com.smoothstonestairs.gametest.DirectBlocksGameTests"
+    ],
+    "fabric-client-gametest": [
+      "com.smoothstonestairs.gametest.SmoothStoneStairsClientTest"
     ]
   },
+  "mixins": [
+    "smooth_stone_stairs_gametest.mixins.json"
+  ],
   "depends": {
     "smooth_stone_stairs": "*"
   }

@@ -57,6 +57,8 @@ public class SmoothStoneStairs implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		DirectBlocks.init();
+
 		// Same spot vanilla would use: smooth stone, smooth stone stairs, smooth stone slab.
 		// Only visible to clients that have this mod; vanilla clients build their own creative tabs.
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS)

@@ -8,7 +8,7 @@ Adds **Smooth Stone Stairs** (`smooth_stone_stairs:smooth_stone_stairs`), which 
 ## Install
 
 **Server:** put these in `mods/`:
-- `smooth-stone-stairs-1.0.0+26.3.jar` from [Releases](https://github.com/AgentTech21/Smooth-Stone-Stairs-Fabric/releases) (bundles Polymer 0.18.8)
+- `smooth-stone-stairs-1.0.1+26.3.jar` from [Releases](https://github.com/AgentTech21/Smooth-Stone-Stairs-Fabric/releases) (bundles Polymer 0.18.8)
 - [Fabric API](https://modrinth.com/mod/fabric-api) for 26.3
 
 Requires Fabric Loader 0.20.1 or newer and Java 25.
@@ -36,6 +36,8 @@ Needs JDK 25.
 ```
 
 The jar ends up in `build/libs/`. `build` also runs the game tests (`./gradlew runGameTest`) on a headless 26.3 server. They check the stats, tags, recipes and loot, and that every one of the 80 block states maps to stone stairs with identical collision and outline shapes.
+
+`./gradlew runClientGameTest` runs a real client against a real server and checks that a client with the mod never shows the stairs as stone stairs. It needs a display, so `build` doesn't run it.
 
 ## License
 

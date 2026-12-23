@@ -6,6 +6,10 @@ base {
 	archivesName = project.name
 }
 
+loom {
+	accessWidenerPath = file("src/main/resources/smooth_stone_stairs.classtweaker")
+}
+
 repositories {
 	maven {
 		name = 'Nucleoid (Polymer)'
@@ -33,7 +37,7 @@ fabricApi {
 		createSourceSet = true
 		modId = "smooth_stone_stairs_gametest"
 		enableGameTests = true
-		enableClientGameTests = false
+		enableClientGameTests = true
 		eula = true
 	}
 }

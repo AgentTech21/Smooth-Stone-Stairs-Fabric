@@ -14,8 +14,8 @@ import org.jspecify.annotations.Nullable;
  * Vanilla clients are sent {@code minecraft:stone_stairs} with the same facing, half, shape and
  * waterlogged values, so collision, placement and corner connections match exactly.
  * <p>
- * Clients that have Polymer and this mod installed decode the real block instead
- * ({@link PolymerClientDecoded}) and render it with the smooth stone model shipped in this jar.
+ * Clients that have this mod are sent the real block (see {@link DirectBlocks}) and render it with the
+ * smooth stone model shipped in this jar.
  */
 public class SmoothStoneStairsBlock extends StairBlock implements PolymerBlock, PolymerClientDecoded {
 	public SmoothStoneStairsBlock(BlockState baseState, Properties properties) {
@@ -24,6 +24,13 @@ public class SmoothStoneStairsBlock extends StairBlock implements PolymerBlock, 
 
 	@Override
 	public BlockState getPolymerBlockState(BlockState state, @Nullable PacketContext context) {
-		return Blocks.STONE_STAIRS.withPropertiesOf(state);
+		return DirectBlocks.canSend(state, context) ? state : Blocks.STONE_STAIRS.withPropertiesOf(state);
+	}
+
+	@Override
+	public BlockState getPolymerBreakEventBlockState(BlockState state, PacketContext context) {
+		// Break particles use raw block state ids that the client doesn't translate, so send a vanilla block
+		// with the same texture and sound
+		return DirectBlocks.canSend(state, context) ? Blocks.SMOOTH_STONE.defaultBlockState() : state;
 	}
 }

@@ -17,6 +17,10 @@
       "com.smoothstonestairs.SmoothStoneStairsClient"
     ]
   },
+  "mixins": [
+    "smooth_stone_stairs.mixins.json"
+  ],
+  "accessWidener": "smooth_stone_stairs.classtweaker",
   "depends": {
     "fabricloader": ">=${loader_version}",
     "minecraft": "~${minecraft_version}",

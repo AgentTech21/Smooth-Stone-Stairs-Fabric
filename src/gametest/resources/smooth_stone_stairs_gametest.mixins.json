@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.smoothstonestairs.gametest.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "LevelChunkSectionMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

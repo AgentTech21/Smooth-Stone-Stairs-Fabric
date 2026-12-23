@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "com.smoothstonestairs.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "PalettedContainerDataMixin"
+  ],
+  "client": [
+    "client.BlockItemMixin",
+    "client.PalettedContainerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.1+26.3
+
+Fixes some visual bugs for players who have the mod installed, but not all of them. Update both the server and those players' clients.
+
+- Fixed stairs turning into stone stairs when blocks near them change.
+- Break particles now use the smooth stone texture.
+
+Known issue: stairs can still show as stone stairs for a moment when you place them.
+
 ## 1.0.0+26.3
 
 First version, for Minecraft 26.3 (Fabric).
