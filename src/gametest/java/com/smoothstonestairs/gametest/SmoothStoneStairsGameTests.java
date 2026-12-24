@@ -68,7 +68,7 @@ public class SmoothStoneStairsGameTests {
 		helper.assertTrue(state.getDestroySpeed(helper.getLevel(), pos) == 2.0F, "hardness 2.0, got " + state.getDestroySpeed(helper.getLevel(), pos));
 		helper.assertTrue(BLOCK.getExplosionResistance() == 6.0F, "blast resistance 6.0, got " + BLOCK.getExplosionResistance());
 		helper.assertTrue(state.requiresCorrectToolForDrops(), "requires correct tool");
-		helper.assertTrue(state.getSoundType() == smooth.getSoundType(), "same sounds as smooth stone");
+		helper.assertTrue(state.getSounds().equals(smooth.getSounds()), "same sounds as smooth stone");
 		helper.assertTrue(state.getMapColor(helper.getLevel(), pos) == smooth.getMapColor(helper.getLevel(), pos), "same map color");
 		helper.assertTrue(state.instrument() == smooth.instrument(), "same note block instrument");
 		helper.assertTrue(state.is(BlockTags.STAIRS), "in #minecraft:stairs");

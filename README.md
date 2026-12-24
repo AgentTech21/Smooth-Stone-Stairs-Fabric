@@ -1,4 +1,4 @@
-# Smooth Stone Stairs (Fabric 26.3, server-side)
+# Smooth Stone Stairs (Fabric, server-side)
 
 Adds **Smooth Stone Stairs** (`smooth_stone_stairs:smooth_stone_stairs`), which vanilla Minecraft doesn't have.
 
@@ -8,8 +8,10 @@ Adds **Smooth Stone Stairs** (`smooth_stone_stairs:smooth_stone_stairs`), which 
 ## Install
 
 **Server:** put these in `mods/`:
-- `smooth-stone-stairs-1.0.1+26.3.jar` from [Releases](https://github.com/AgentTech21/Smooth-Stone-Stairs-Fabric/releases) (bundles Polymer 0.18.8)
-- [Fabric API](https://modrinth.com/mod/fabric-api) for 26.3
+- The mod, from [Releases](https://github.com/AgentTech21/Smooth-Stone-Stairs-Fabric/releases). Pick the jar for your Minecraft version:
+  - 26.4 and 26.4.1: `smooth-stone-stairs-1.0.1+26.4.jar`
+  - 26.3: `smooth-stone-stairs-1.0.1+26.3.jar`
+- [Fabric API](https://modrinth.com/mod/fabric-api) for the same Minecraft version
 
 Requires Fabric Loader 0.20.1 or newer and Java 25.
 
@@ -35,7 +37,7 @@ Needs JDK 25.
 ./gradlew build
 ```
 
-The jar ends up in `build/libs/`. `build` also runs the game tests (`./gradlew runGameTest`) on a headless 26.3 server. They check the stats, tags, recipes and loot, and that every one of the 80 block states maps to stone stairs with identical collision and outline shapes.
+The jar ends up in `build/libs/`. `build` also runs the game tests (`./gradlew runGameTest`) on a headless 26.4 server. They check the stats, tags, recipes and loot, and that every one of the 80 block states maps to stone stairs with identical collision and outline shapes.
 
 `./gradlew runClientGameTest` runs a real client against a real server and checks that a client with the mod never shows the stairs as stone stairs. It needs a display, so `build` doesn't run it.
 
